@@ -1,0 +1,6 @@
+process_id, arrival_time, running_time
+1, 0, 5
+3, 2, 1
+2, 1, 2
+5, 1, 2
+4, 13, 2

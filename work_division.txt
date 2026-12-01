@@ -1,0 +1,16 @@
+Member 1 – Team Lead
+- Developed the input parser.
+- Developed the main simulation loop.
+- Created the output file formatter.
+Member 2
+- Implemented the First-Come-First-Served (FCFS) scheduling algorithm.
+- Implemented the Shortest Remaining Time First (SRTF) scheduling algorithm.
+Member 3
+- Implemented the Round Robin (RR) scheduling algorithm.
+- Developed the calculation module for average waiting time, average turnaround time, and CPU usage.
+Member 4
+- Created comprehensive test cases.
+- Wrote the design notes.
+- Prepared the presentation and final submission archive.
+
+And all members reviewed each other's code and prepared to present and explain their respective components.
