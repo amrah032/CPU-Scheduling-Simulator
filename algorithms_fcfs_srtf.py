@@ -1,5 +1,6 @@
 import copy
 
+
 def simulate_fcfs(processes):
     procs = sorted(copy.deepcopy(processes), key=lambda p: (p['arrival_time'], p['process_id']))
     done, time, timeline = 0, 0, []
@@ -11,7 +12,7 @@ def simulate_fcfs(processes):
             timeline.append((time, curr['process_id']))
             curr['remaining_time'] -= 1
             if curr['remaining_time'] == 0:
-                curr['completion_time'] = time
+                curr['completion_time'] = time + 1
                 done += 1
         else:
             timeline.append((time, 'idle'))
@@ -31,7 +32,7 @@ def simulate_srtf(processes):
             timeline.append((time, curr['process_id']))
             curr['remaining_time'] -= 1
             if curr['remaining_time'] == 0:
-                curr['completion_time'] = time
+                curr['completion_time'] = time + 1
                 done += 1
         else:
             timeline.append((time, 'idle'))
