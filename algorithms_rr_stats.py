@@ -1,6 +1,7 @@
 import copy
 from collections import deque
 
+
 def simulate_rr(processes, quantum=2):
     procs = sorted(copy.deepcopy(processes), key=lambda p: (p['arrival_time'], p['process_id']))
     done, time, timeline = 0, 0, []
@@ -27,7 +28,7 @@ def simulate_rr(processes, quantum=2):
             curr['remaining_time'] -= 1
             slice_count += 1
             if curr['remaining_time'] == 0:
-                curr['completion_time'] = time
+                curr['completion_time'] = time + 1
                 done += 1
                 curr, slice_count = None, 0
         else:
@@ -41,7 +42,7 @@ def simulate_rr(processes, quantum=2):
 def calculate_statistics(timeline, procs):
     n = len(procs)
     total_turnaround = sum(p['completion_time'] - p['arrival_time'] for p in procs)
-    total_waiting = sum((p['completion_time'] - p['arrival_time']) - (p['running_time'] - 1) for p in procs)
+    total_waiting = sum((p['completion_time'] - p['arrival_time']) - p['running_time'] for p in procs)
 
     avg_wait = total_waiting / n if n else 0.0
     avg_turnaround = total_turnaround / n if n else 0.0
