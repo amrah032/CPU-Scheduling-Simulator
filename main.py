@@ -1,7 +1,7 @@
 from algorithms_fcfs_srtf import simulate_fcfs, simulate_srtf
 from algorithms_rr_stats import simulate_rr, calculate_statistics
 
-GROUP_NAME = "K-zarma"
+GROUP_NAME = "KazarmOS"
 TIME_QUANTUM = 2
 
 
@@ -29,16 +29,16 @@ def write_output(filename, timeline, stats):
         for t, pid in timeline:
             f.write(f"time {t}: running process: {pid}\n")
         f.write("\n")
-        f.write(f"Avarage waiting time : {round(avg_wait, 2)}\n")
-        f.write(f"Avarage turnaround time: {round(avg_turnaround, 2)}\n")
-        f.write(f"Avarage cpu usage   : {cpu_usage:.2f} %\n")
+        f.write(f"Average waiting time: {avg_wait:.2f}\n")
+        f.write(f"Average turnaround time: {avg_turnaround:.2f}\n")
+        f.write(f"Average CPU usage: {cpu_usage:.2f}%\n")
 
 
 def main():
     processes = parse_input("processes.txt")
 
     for name, func in [
-        ("FCRS", lambda p: simulate_fcfs(p)),
+        ("FCFS", lambda p: simulate_fcfs(p)),
         ("SRTF", lambda p: simulate_srtf(p)),
         ("RR", lambda p: simulate_rr(p, TIME_QUANTUM))
     ]:
